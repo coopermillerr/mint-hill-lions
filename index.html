@@ -85,6 +85,38 @@ input[type=number],input[type=date]{width:100%;padding:10px 12px;border:1px soli
 button.btn{cursor:pointer;font:inherit;font-weight:700}
 @media print{html.pinv body *{visibility:hidden!important}html.pinv #inv-doc,html.pinv #inv-doc *{visibility:visible!important}html.pinv #inv-doc{position:absolute;left:0;top:0;width:100%}}
 .album{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));max-width:900px}.album figure{margin:0}.album img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}.album figcaption{margin-top:8px;font-size:15px;color:var(--ink-2)}
+
+.hp{position:absolute;left:-9999px}
+.nf-card{margin-top:20px}.nf-card h3{margin:0 0 6px}
+.nf-msg{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg-2);font-weight:600}
+.nf-msg.ok{background:#e6f6ec;color:#11502b}.nf-msg.err{background:#fdecec;color:#7a1414}
+.hero-home{position:relative;overflow:hidden}
+.hero-home:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(235,183,0,.28),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;gap:32px;align-items:center;position:relative;z-index:1}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.25fr .9fr}}
+.hero-photo{margin:0;transform:rotate(1.5deg)}
+.hero-photo img{display:block;width:100%;border-radius:18px;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero-photo figcaption{font-size:14px;opacity:.85;margin-top:10px;text-align:center}
+@media (max-width:899px){.hero-photo{display:none}}
+header.top{transition:box-shadow .2s}header.top.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.card{transition:transform .2s,box-shadow .2s}.grid>.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,30,80,.12)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn:hover,.grid>.card:hover{transform:none}.hero-photo{transform:none}}
+.meetings{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mtg{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.mtg .cal{flex:none;width:58px;text-align:center;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.mtg .cal b{display:block;background:var(--blue);color:#fff;font-size:12px;letter-spacing:1px;padding:3px 0}
+.mtg .cal span{display:block;font-size:24px;font-weight:800;padding:2px 0}
+.mtg h3{margin:0;font-size:17px}.mtg p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.mtg a{font-size:14px;font-weight:700}
+.album img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,12,30,.92);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none!important}
+.lb img{max-width:min(1000px,100%);max-height:80vh;border-radius:12px}
+.lb p{color:#fff;text-align:center;margin:12px 0 0}
+.lb button{position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.preview-ribbon{background:repeating-linear-gradient(45deg,#EBB700,#EBB700 12px,#f5cf3c 12px,#f5cf3c 24px);color:#1b1400;text-align:center;font-weight:800;font-size:14px;padding:6px 12px}
 .preview-note{background:var(--ph);color:var(--ph-ink);font-size:14px;padding-block:6px}</style>
 
 <header class="top"><div class="wrap bar">
@@ -93,12 +125,12 @@ button.btn{cursor:pointer;font:inherit;font-weight:700}
 <nav id="nav" aria-label="Main"><ul><li><a href="#home" data-nav="home">Home</a></li><li><a href="#about" data-nav="about">About</a></li><li><a href="#programs" data-nav="programs">Programs</a></li><li><a href="#help" data-nav="help">Get help</a></li><li><a href="#events" data-nav="events">Events</a></li><li><a href="#rentals" data-nav="rentals">Rentals</a></li><li><a class="donate" href="#donate" data-nav="donate">Donate</a></li><li><a href="#contact" data-nav="contact">Contact</a></li><li><a class="cta" href="#join" data-nav="join">Join us</a></li></ul></nav>
 </div></header>
 <main id="main"><div data-view="home">
-<section class="hero"><div class="wrap">
+<section class="hero hero-home"><div class="wrap hero-grid"><div>
 <span class="eyebrow">Mint Hill Lions Club · We Serve</span>
 <h1>Neighbors doing real things for Mint Hill.</h1>
 <p class="lead">We're a small club with big plans. We run the 5K, stuff backpacks for Title I schools, and get Christmas presents to kids who need them, and we've got the ability to do a lot more. What we need is people. If you've ever wanted to make a real difference in this town, there's a seat at the table for you.</p>
 <div class="btns"><a class="btn gold" href="#join">Join the club</a><a class="btn ghost" href="#what-we-do">See what we do</a></div>
-</div></section>
+</div><figure class="hero-photo"><img src="/photos/club-banner.jpg" alt="Mint Hill Lions members with the club banner" width="640" height="480"><figcaption>Lions serving Mint Hill for decades</figcaption></figure></div></section>
 
 <div class="wrap meet"><div class="card">
 <div><span class="eyebrow" style="color:var(--gold-ink)">Next meeting</span><br><strong><span data-next-meeting>Tuesday, November 24</span> at 6:30 PM</strong><br>J-Bird's, 7917 Fairview Rd, Mint Hill · Guests welcome, no RSVP needed</div>
@@ -141,7 +173,7 @@ button.btn{cursor:pointer;font:inherit;font-weight:700}
 <div><h2>How our meetings work</h2><p class="sub">We meet the 4th Tuesday of every month at 6:30 PM at J-Bird's, 7917 Fairview Rd in Mint Hill. There's no meeting in December. We catch up on projects, vote on where the club's money goes, and plan the next event.</p></div>
 <div class="card"><h3>Visiting for the first time?</h3><p>Just come. Guests don't need an invitation, and nobody will ask you to sign anything.</p></div>
 </div></section></div><div data-view="programs" hidden><section class="hero"><div class="wrap"><span class="eyebrow">Programs</span><h1>Where your time and money go.</h1><p class="lead">We raise money in Mint Hill and spend it in Mint Hill: kids, schools, neighbors who need a hand, and the sight work Lions are known for.</p></div></section><section><div class="wrap"><div class="grid"><div class="card"><span class="tag">NC Lions</span><h3>Brighter Visions</h3><p>The NC Lions fund that pays for Camp Dogwood, the VIP Fishing Tournament, mobile eye screenings and matching money for eye exams and glasses. A big share of what we raise goes here.</p><p style="margin-top:10px"><strong>How to help:</strong> Give to our club, come to the 5K, or ask us about Brighter Visions raffles.</p></div><div class="card"><span class="tag">Blind &amp; low vision</span><h3>Lions Services</h3><p>Started by Charlotte Lions, Lions Services trains and employs people who are blind or have low vision.</p><p style="margin-top:10px"><strong>How to help:</strong> Volunteer with us at their events.</p></div><div class="card"><span class="tag">Sight</span><h3>Sight for neighbors</h3><p>We pay for vision screenings, eye exams and glasses for people in our community who can't afford them, and help with dental care when we can.</p><p style="margin-top:10px"><strong>How to help:</strong> Know someone who needs an eye exam? Tell a member or use the contact form.</p></div><div class="card"><span class="tag">Kids</span><h3>Christmas for kids</h3><p>Every December we quietly deliver gifts to local schools for students whose families are having a hard year.</p><p style="margin-top:10px"><strong>How to help:</strong> Donate gifts or money, or help shop and wrap.</p></div><div class="card"><span class="tag">Schools</span><h3>Back to school</h3><p>Each summer we stuff backpacks with supplies for students at Title I schools so every kid starts the year ready.</p><p style="margin-top:10px"><strong>How to help:</strong> Donate supplies or join us on packing day.</p></div><div class="card"><span class="tag">Fundraiser</span><h3>Annual 5K</h3><p>Our biggest fundraiser of the year. The money raised goes back into our service projects.</p><p style="margin-top:10px"><strong>How to help:</strong> Run, walk, sponsor or volunteer on race day.</p></div><div class="card"><span class="tag">Blind & low vision</span><h3>Camp Dogwood</h3><p>We support Camp Dogwood, the North Carolina Lions camp for people who are blind or visually impaired.</p><p style="margin-top:10px"><strong>How to help:</strong> Ask us how to get involved.</p></div><div class="card"><span class="tag">Blind & low vision</span><h3>VIP Fishing Tournament</h3><p>We help with the VIP Fishing Tournament on the Outer Banks, where visually impaired anglers spend time on the water.</p><p style="margin-top:10px"><strong>How to help:</strong> Sign up through NC Lions when registration opens.</p></div><div class="card"><span class="tag">Blind & low vision</span><h3>Braille Trail</h3><p>We promote and walk the Braille Trail, an accessible trail built for visitors who are blind or have low vision.</p><p style="margin-top:10px"><strong>How to help:</strong> Join us at the next trail walk.</p></div><div class="card"><span class="tag">Community</span><h3>Tent and chair rentals</h3><p>We rent tents, tables and chairs at club prices. Rentals help pay for everything on this page.</p><p style="margin-top:10px"><strong>How to help:</strong> Book a rental for your next event.</p></div></div></div></section><div class="band"><div class="wrap"><h2>Have an idea for a project?</h2><p>Members bring ideas to every meeting. If it helps Mint Hill, we want to hear it.</p><a class="btn blue" href="#join">Get involved</a></div></div></div><div data-view="events" hidden><section class="hero"><div class="wrap"><span class="eyebrow">Events</span><h1>Come out and see us.</h1><p class="lead">Our meetings and events are open to the public. Bring a friend.</p></div></section>
-<section><div class="wrap"><h2>Coming up</h2><p class="sub">Dates are shared at meetings and by email. <a href="https://form.jotform.com/263375667646068" target="_blank" rel="noopener">Sign up</a> to stay in the loop.</p><div class="evlist"><div class="card ev"><div class="when"><span data-next-meeting data-short>Tue, Nov 24</span></div><div><h3>Monthly meeting</h3><p>6:30 PM at J-Bird's, every 4th Tuesday. No meeting in December. Guests welcome.</p></div></div><div class="card ev"><div class="when">Every December</div><div><h3>Christmas gift drive</h3><p>Gift delivery to local schools.</p></div></div><div class="card ev"><div class="when">Every summer</div><div><h3>Back-to-school backpack day</h3><p>Packing backpacks for Title I schools.</p></div></div><div class="card ev"><div class="when">Every fall</div><div><h3>Mint Hill Lions Club 5K</h3><p>Our yearly race and biggest fundraiser.</p></div></div></div></div></section>
+<section><div class="wrap"><h2>Coming up</h2><p class="sub">Dates are shared at meetings and by email. <a href="https://form.jotform.com/263375667646068" target="_blank" rel="noopener">Sign up</a> to stay in the loop.</p><div class="evlist"><div id="meetings" class="meetings" aria-label="Upcoming meetings"></div><div class="card ev"><div class="when"><span data-next-meeting data-short>Tue, Nov 24</span></div><div><h3>Monthly meeting</h3><p>6:30 PM at J-Bird's, every 4th Tuesday. No meeting in December. Guests welcome.</p></div></div><div class="card ev"><div class="when">Every December</div><div><h3>Christmas gift drive</h3><p>Gift delivery to local schools.</p></div></div><div class="card ev"><div class="when">Every summer</div><div><h3>Back-to-school backpack day</h3><p>Packing backpacks for Title I schools.</p></div></div><div class="card ev"><div class="when">Every fall</div><div><h3>Mint Hill Lions Club 5K</h3><p>Our yearly race and biggest fundraiser.</p></div></div></div></div></section>
 <section class="alt" id="5k"><div class="wrap split">
 <div><h2>The Mint Hill Lions Club 5K</h2><p class="sub">Our 5K has been a Mint Hill tradition for more than 20 years. Every fall, runners and walkers of all ages take to the streets for our biggest fundraiser. Sponsors get their name in front of the whole town.</p>
 <div class="btns"><a class="btn blue" href="#donate">Become a sponsor</a></div></div>
@@ -171,17 +203,16 @@ button.btn{cursor:pointer;font:inherit;font-weight:700}
 <div class="btns"><a class="btn blue" id="rc-email" href="mailto:cmsecureline@gmail.com?subject=Rental%20request">Email this request</a><a class="btn line" id="rc-text" href="sms:+19807768874">Text this request</a></div>
 <p class="hint" style="margin-top:10px">This is an estimate. Delivery and set-up usually has a $100 minimum. For smaller orders, ask about pickup. We'll confirm your price and availability before your event.</p>
 </div>
-<div hidden>
-<form onsubmit="return false">
-<div class="field"><label for="r-name">Your name</label><input id="r-name" type="text" autocomplete="name"></div>
-<div class="field"><label for="r-email">Email</label><input id="r-email" type="email" autocomplete="email"></div>
-<div class="field"><label for="r-phone">Phone</label><input id="r-phone" type="tel" autocomplete="tel"></div>
-<div class="field"><label for="r-date">Event date</label><input id="r-date" type="text" placeholder="e.g. Saturday, May 9"></div>
-<div class="field"><label for="r-items">What do you need, and how many?</label><textarea id="r-items" rows="3" placeholder="e.g. 2 tents, 4 tables, 30 chairs"></textarea></div>
-<div class="field"><label for="r-where">Event location</label><input id="r-where" type="text" placeholder="Town or neighborhood"></div>
+<div class="card nf-card" id="rental-form"><h3>Or send it straight to us</h3><p class="hint">Fill this in and it lands with the club. We'll confirm within two days.</p><form class="nf" name="rental-request" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="rental-request"><p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="r-name">Your name</label><input id="r-name" name="name" type="text" autocomplete="name"></div>
+<div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email"></div>
+<div class="field"><label for="r-phone">Phone</label><input id="r-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="r-date">Event date</label><input id="r-date" name="event-date" type="text" placeholder="e.g. Saturday, May 9"></div>
+<div class="field"><label for="r-items">What do you need, and how many?</label><textarea id="r-items" name="items" rows="3" placeholder="e.g. 2 tents, 4 tables, 30 chairs"></textarea></div>
+<div class="field"><label for="r-where">Event location</label><input id="r-where" name="location" type="text" placeholder="Town or neighborhood"></div>
 <fieldset class="opts"><legend>Do you need delivery and set-up?</legend><label><input type="radio" name="r-deliv" value="Yes"> Yes</label><label><input type="radio" name="r-deliv" value="No, I'll pick up"> No, I'll pick up</label></fieldset>
-<button class="btn blue" type="submit" disabled>Send request</button>
-</form></div></div></section></div><div data-view="donate" hidden><section class="hero"><div class="wrap"><span class="eyebrow">Donate</span><h1>Give where you live.</h1><p class="lead">Every dollar stays local: Christmas presents for kids, backpacks for Title I schools, eye exams and glasses for neighbors who can't afford them, and whatever Mint Hill needs next.</p></div></section>
+<input type="hidden" name="estimate" id="r-estimate"><button class="btn blue" type="submit">Send request</button>
+<p class="nf-msg" role="status" hidden></p></form></div></div></section></div><div data-view="donate" hidden><section class="hero"><div class="wrap"><span class="eyebrow">Donate</span><h1>Give where you live.</h1><p class="lead">Every dollar stays local: Christmas presents for kids, backpacks for Title I schools, eye exams and glasses for neighbors who can't afford them, and whatever Mint Hill needs next.</p></div></section>
 <section class="alt"><div class="wrap"><h2>Ways to give</h2><div class="grid">
 <div class="card"><span class="tag">Fastest</span><h3>Venmo</h3><p>Send any amount to <a href="https://venmo.com/u/MintHillLionsClub" target="_blank" rel="noopener">@MintHillLionsClub</a>.</p></div>
 <div class="card"><span class="tag">By check</span><h3>Mail a check</h3><p>Make it out to Mint Hill Lions Club. Email us for our mailing address, or hand it to any Lion.</p></div>
@@ -200,14 +231,13 @@ button.btn{cursor:pointer;font:inherit;font-weight:700}
 <div id="contact-form"><h2>Send a message</h2>
 <p>Email <a href="mailto:cmsecureline@gmail.com">cmsecureline@gmail.com</a> and a member will get back to you. Want to join or volunteer? Use our sign-up form.</p>
 <div class="btns"><a class="btn blue" href="mailto:cmsecureline@gmail.com">Email us</a><a class="btn gold" href="https://form.jotform.com/263375667646068" target="_blank" rel="noopener">Sign-up form</a></div>
-<div hidden>
-<form onsubmit="return false">
-<div class="field"><label for="c-name">Name</label><input id="c-name" type="text" autocomplete="name"></div>
-<div class="field"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email"></div>
-<div class="field"><label for="c-topic">What's this about?</label><select id="c-topic"><option>Joining or volunteering</option><option>A rental</option><option>Someone who needs help</option><option>Sponsoring or donating</option><option>Something else</option></select></div>
-<div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="5"></textarea></div>
-<button class="btn blue" type="submit" disabled>Send</button>
-</form></div></div>
+<div class="card nf-card" id="message"><h3>Send us a message</h3><form class="nf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact"><p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name"></div>
+<div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+<div class="field"><label for="c-topic">What's this about?</label><select id="c-topic" name="topic"><option>Joining or volunteering</option><option>A rental</option><option>Someone who needs help</option><option>Sponsoring or donating</option><option>Something else</option></select></div>
+<div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5"></textarea></div>
+<button class="btn blue" type="submit">Send</button>
+<p class="nf-msg" role="status" hidden></p></form></div></div>
 <div class="card"><h3>Other ways to reach us</h3><ul class="checks"><li>Call or text Cooper Miller, Club President: <a href="tel:+19807768874">(980) 776-8874</a></li><li>Call or text John Robinson, Club Secretary: <a href="tel:+17043512396">(704) 351-2396</a> or <a href="mailto:jrobinson1019@hotmail.com">jrobinson1019@hotmail.com</a></li><li>Email: <a href="mailto:cmsecureline@gmail.com">cmsecureline@gmail.com</a></li><li><a href="https://www.facebook.com/pages/Mint-Hill-Lions-Club/110266079017203" target="_blank" rel="noopener">Mint Hill Lions Club on Facebook</a></li><li>In person: 4th Tuesday of every month except December, 6:30 PM at J-Bird's, 7917 Fairview Rd, Mint Hill, NC 28227</li></ul></div>
 </div></section></div><div data-view="help" hidden><section class="hero"><div class="wrap"><span class="eyebrow">Get help</span><h1>Need help paying for an eye exam or glasses?</h1><p class="lead">The Mint Hill Lions help neighbors who can't afford vision or hearing care. Asking is free, and it stays private.</p><div class="btns"><a class="btn gold" href="mailto:cmsecureline@gmail.com?subject=Request%20for%20help&body=Name%3A%0AWho%20needs%20help%20(you%20or%20someone%20else)%3A%0AWhat%20is%20needed%20(eye%20exam%2C%20glasses%2C%20hearing)%3A%0ATown%20you%20live%20in%3A%0ABest%20phone%20number%3A%0A">Ask for help by email</a><a class="btn ghost" href="tel:+19807768874">Call or text (980) 776-8874</a></div></div></section>
 <section><div class="wrap split">
@@ -286,21 +316,19 @@ button.btn{cursor:pointer;font:inherit;font-weight:700}
 <section id="form"><div class="wrap" style="max-width:720px">
 <h2>Tell us about you</h2>
 <p>It takes about a minute. Someone from the club will reach out within two days.</p>
-<p><a class="btn blue" href="https://form.jotform.com/263375667646068" target="_blank" rel="noopener">Open the sign-up form</a></p>
-<div hidden>
-<form onsubmit="return false">
-<div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
-<div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" type="tel" autocomplete="tel"></div>
-<fieldset class="opts"><legend>How would you like to be involved?</legend><label><input type="checkbox" name="how" value="Become a member"> Become a member</label><label><input type="checkbox" name="how" value="Volunteer at events"> Volunteer at events</label><label><input type="checkbox" name="how" value="Come to a meeting as a guest"> Come to a meeting as a guest</label><label><input type="checkbox" name="how" value="Sponsor or donate"> Sponsor or donate</label><label><input type="checkbox" name="how" value="Just keep me posted"> Just keep me posted</label></fieldset>
-<fieldset class="opts"><legend>What interests you? <span class="hint">(optional)</span></legend><label><input type="checkbox" name="interest" value="Annual 5K"> Annual 5K</label><label><input type="checkbox" name="interest" value="Christmas gifts for kids"> Christmas gifts for kids</label><label><input type="checkbox" name="interest" value="Back-to-school backpacks"> Back-to-school backpacks</label><label><input type="checkbox" name="interest" value="Eye care and health help"> Eye care and health help</label><label><input type="checkbox" name="interest" value="Tent and chair rentals"> Tent and chair rentals</label><label><input type="checkbox" name="interest" value="Camp Dogwood or VIP Fishing"> Camp Dogwood or VIP Fishing</label><label><input type="checkbox" name="interest" value="Braille Trail"> Braille Trail</label><label><input type="checkbox" name="interest" value="Something else"> Something else</label></fieldset>
+
+<div class="card nf-card"><form class="nf" name="join" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="join"><p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+<fieldset class="opts"><legend>How would you like to be involved?</legend><label><input type="checkbox" name="how[]" value="Become a member"> Become a member</label><label><input type="checkbox" name="how[]" value="Volunteer at events"> Volunteer at events</label><label><input type="checkbox" name="how[]" value="Come to a meeting as a guest"> Come to a meeting as a guest</label><label><input type="checkbox" name="how[]" value="Sponsor or donate"> Sponsor or donate</label><label><input type="checkbox" name="how[]" value="Just keep me posted"> Just keep me posted</label></fieldset>
+<fieldset class="opts"><legend>What interests you? <span class="hint">(optional)</span></legend><label><input type="checkbox" name="interest[]" value="Annual 5K"> Annual 5K</label><label><input type="checkbox" name="interest[]" value="Christmas gifts for kids"> Christmas gifts for kids</label><label><input type="checkbox" name="interest[]" value="Back-to-school backpacks"> Back-to-school backpacks</label><label><input type="checkbox" name="interest[]" value="Eye care and health help"> Eye care and health help</label><label><input type="checkbox" name="interest[]" value="Tent and chair rentals"> Tent and chair rentals</label><label><input type="checkbox" name="interest[]" value="Camp Dogwood or VIP Fishing"> Camp Dogwood or VIP Fishing</label><label><input type="checkbox" name="interest[]" value="Braille Trail"> Braille Trail</label><label><input type="checkbox" name="interest[]" value="Something else"> Something else</label></fieldset>
 <fieldset class="opts"><legend>Best way to reach you <span class="hint">(optional)</span></legend><label><input type="radio" name="reach" value="Email"> Email</label><label><input type="radio" name="reach" value="Text"> Text</label><label><input type="radio" name="reach" value="Phone call"> Phone call</label></fieldset>
-<div class="field"><label for="heard">How did you hear about us? <span class="hint">(optional)</span></label><select id="heard"><option></option><option>A friend or member</option><option>Facebook</option><option>Mint Hill Chamber of Commerce</option><option>An event</option><option>Online search</option><option>Other</option></select></div>
-<div class="field"><label for="note">Anything you'd like us to know? <span class="hint">(optional)</span></label><textarea id="note" rows="4"></textarea></div>
+<div class="field"><label for="heard">How did you hear about us? <span class="hint">(optional)</span></label><select id="heard" name="heard"><option></option><option>A friend or member</option><option>Facebook</option><option>Mint Hill Chamber of Commerce</option><option>An event</option><option>Online search</option><option>Other</option></select></div>
+<div class="field"><label for="note">Anything you'd like us to know? <span class="hint">(optional)</span></label><textarea id="note" name="note" rows="4"></textarea></div>
 <fieldset class="opts"><legend>Can we add you to club emails?</legend><label><input type="radio" name="list" value="Yes"> Yes</label><label><input type="radio" name="list" value="No"> No</label></fieldset>
-<button class="btn blue" type="submit" disabled>Send</button>
-</form>
-</div>
+<button class="btn blue" type="submit">Send</button>
+<p class="nf-msg" role="status" hidden></p></form><p class="hint" style="margin-top:12px">Prefer the longer form? <a href="https://form.jotform.com/263375667646068" target="_blank" rel="noopener">Use our sign-up form</a>.</p></div>
 </div></section>
 
 <section class="alt" id="faq"><div class="wrap" style="max-width:820px">
@@ -401,4 +429,52 @@ Promise.resolve().then(function(){return dx.save({filename:name,data:new Blob([h
 $('inv-print').addEventListener('click',function(){document.documentElement.classList.add('pinv');try{window.print()}catch(e){}setTimeout(function(){document.documentElement.classList.remove('pinv')},800)});
 })();
 </script>
-</body></html>
+<script>
+(function(){
+ // Preview ribbon anywhere but the real domain
+ if(location.hostname!=='lionsclubminthill.org'){var r=document.createElement('div');r.className='preview-ribbon';r.textContent='Preview only. This is not the live club site yet.';document.body.insertBefore(r,document.body.firstChild);}
+ // Forms: send to the club through Netlify, show a thank-you
+ document.querySelectorAll('form.nf').forEach(function(f){
+  f.addEventListener('submit',function(e){
+   e.preventDefault();var msg=f.querySelector('.nf-msg'),btn=f.querySelector('button[type=submit]');
+   if(!f.reportValidity())return;
+   var est=document.getElementById('r-estimate'),tot=document.querySelector('.rtotal b');if(est&&tot)est.value=tot.textContent;
+   btn.disabled=true;
+   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+   .then(function(r){if(!r.ok)throw 0;msg.className='nf-msg ok';msg.textContent="Thanks! It's on its way to the club. Someone will get back to you within two days.";msg.hidden=false;f.reset();})
+   .catch(function(){msg.className='nf-msg err';msg.innerHTML='That didn\'t go through. Please email <a href="mailto:cmsecureline@gmail.com">cmsecureline@gmail.com</a> or call (980) 776-8874.';msg.hidden=false;})
+   .finally(function(){btn.disabled=false;});
+  });
+ });
+ // Upcoming meetings, next four, skipping December, each with calendar links
+ function fourthTue(y,m){var d=new Date(y,m,1);var off=(2-d.getDay()+7)%7;return new Date(y,m,1+off+21);}
+ var box=document.getElementById('meetings');
+ if(box){var now=new Date();now.setHours(0,0,0,0);var y=now.getFullYear(),m=now.getMonth(),list=[];
+  while(list.length<4){var t=fourthTue(y,m);if(t>=now&&t.getMonth()!==11)list.push(t);m++;if(m>11){m=0;y++;}}
+  var p=function(n){return(n<10?'0':'')+n};
+  list.forEach(function(t){var d=t.getFullYear()+p(t.getMonth()+1)+p(t.getDate());
+   var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Mint Hill Lions Club//EN\r\nBEGIN:VEVENT\r\nUID:'+d+'@lionsclubminthill.org\r\nDTSTAMP:'+d+'T000000Z\r\nDTSTART;TZID=America/New_York:'+d+'T183000\r\nDTEND;TZID=America/New_York:'+d+'T200000\r\nSUMMARY:Mint Hill Lions Club meeting\r\nLOCATION:J-Bird\'s\\, 7917 Fairview Rd\\, Mint Hill\\, NC 28227\r\nDESCRIPTION:Monthly meeting. Guests welcome.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+   var g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mint Hill Lions Club meeting')+'&dates='+d+'T183000/'+d+'T200000&ctz=America/New_York&location='+encodeURIComponent("J-Bird's, 7917 Fairview Rd, Mint Hill, NC 28227");
+   var el=document.createElement('div');el.className='mtg';
+   el.innerHTML='<div class="cal"><b>'+t.toLocaleDateString('en-US',{month:'short'}).toUpperCase()+'</b><span>'+t.getDate()+'</span></div><div><h3>Monthly meeting</h3><p>'+t.toLocaleDateString('en-US',{weekday:'long'})+', 6:30 PM at J-Bird\'s</p><a download="lions-meeting-'+d+'.ics" href="data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)+'">Apple / Outlook</a> · <a href="'+g+'" target="_blank" rel="noopener">Google</a></div>';
+   box.appendChild(el);});
+  var n=list[0];var ld={"@context":"https://schema.org","@type":"Event","name":"Mint Hill Lions Club monthly meeting","startDate":n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+'T18:30:00-05:00',"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"J-Bird's","address":"7917 Fairview Rd, Mint Hill, NC 28227"},"organizer":{"@type":"Organization","name":"Mint Hill Lions Club","url":"https://lionsclubminthill.org/"},"isAccessibleForFree":true};
+  var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
+  box.closest('.evlist').querySelector('.card.ev').remove();
+ }
+ // Page titles per section, for tabs, bookmarks and shares
+ var T={home:'Mint Hill Lions Club | Mint Hill, NC',about:'About us',programs:'What we do',help:'Get help with eye care',events:'Events and meetings',rentals:'Tent, table and chair rentals',donate:'Donate',contact:'Contact us',join:'Join the club',invoice:'Rental invoice'};
+ function title(){var v=(document.querySelector('[data-view]:not([hidden])')||{}).getAttribute;v=v?document.querySelector('[data-view]:not([hidden])').getAttribute('data-view'):'home';document.title=v==='home'?T.home:(T[v]||'Mint Hill Lions Club')+' | Mint Hill Lions Club';}
+ window.addEventListener('hashchange',function(){setTimeout(title,0)});title();
+ // Header shadow on scroll
+ var hd=document.querySelector('header.top');window.addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>8)},{passive:true});
+ // Reveal on scroll
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('main section:not(.hero) .card, main section h2, .album figure').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  window.addEventListener('hashchange',function(){setTimeout(function(){document.querySelectorAll('[data-view]:not([hidden]) .reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');});},30)});}
+ // Photo lightbox
+ var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.innerHTML='<button type="button" aria-label="Close">×</button><div><img alt=""><p></p></div>';document.body.appendChild(lb);
+ function shut(){lb.hidden=true;}lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='BUTTON')shut();});document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+ document.querySelectorAll('.album img').forEach(function(im){im.tabIndex=0;function open(){lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;var c=im.closest('figure').querySelector('figcaption');lb.querySelector('p').textContent=c?c.textContent:'';lb.hidden=false;lb.querySelector('button').focus();}im.addEventListener('click',open);im.addEventListener('keydown',function(e){if(e.key==='Enter')open();});});
+})();
+</script></body></html>
